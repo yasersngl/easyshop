@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shop | ShopEasy</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="shop">
+<header>
+  <nav>
+    <a class="logo" href="index.html">ShopEasy</a>
+    <a href="index.html">Home</a>
+    <a href="shop.html">Shop</a>
+    <a href="wishlist.html">Wishlist (<span id="wishCount">0</span>)</a>
+    <a href="cart.html">Cart (<span id="cartCount">0</span>)</a>
+    <a href="about.html">About Us</a>
+    <a id="loginLink" href="login.html">Login</a>
+    <span id="greeting"></span>
+    <button class="btn-light" onclick="toggleTheme()">🌓</button>
+  </nav>
+</header>
+<main class="container">
+  <h2>Shop</h2>
+  <div class="filters">
+    <input type="text" id="search" placeholder="Search product...">
+    <select id="category"><option value="all">All categories</option></select>
+    <label>Max price: <span id="maxLabel">$1000</span>
+      <input type="range" id="maxPrice" min="10" max="1000" value="1000"></label>
+  </div>
+  <div class="grid" id="products"></div>
+</main>
+<footer>© 2026 ShopEasy · MIS326 Web Programming Final Project</footer>
+<div id="toast"></div>
+<script src="js/script.js"></script>
+</body>
+</html>

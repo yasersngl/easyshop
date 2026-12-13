@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Us | ShopEasy</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="about">
+<header>
+  <nav>
+    <a class="logo" href="index.html">ShopEasy</a>
+    <a href="index.html">Home</a>
+    <a href="shop.html">Shop</a>
+    <a href="wishlist.html">Wishlist (<span id="wishCount">0</span>)</a>
+    <a href="cart.html">Cart (<span id="cartCount">0</span>)</a>
+    <a href="about.html">About Us</a>
+    <a id="loginLink" href="login.html">Login</a>
+    <span id="greeting"></span>
+    <button class="btn-light" onclick="toggleTheme()">🌓</button>
+  </nav>
+</header>
+<main class="container">
+  <h2>About Us</h2>
+  <p>ShopEasy is a student demo online shop built for the MIS326 Web Programming course at Izmir Bakırçay University. Product data comes from the free FakeStore API.</p>
+  <div class="box">
+    <h2 style="margin-top:0">Contact Us</h2>
+    <form id="contactForm">
+      <p class="msg" id="cMsg"></p>
+      <input id="cName" placeholder="Your name">
+      <input id="cEmail" placeholder="Your email">
+      <textarea id="cText" rows="4" placeholder="Your message"></textarea>
+      <button type="submit" style="margin-top:12px">Send</button>
+    </form>
+  </div>
+</main>
+<footer>© 2026 ShopEasy · MIS326 Web Programming Final Project</footer>
+<div id="toast"></div>
+<script src="js/script.js"></script>
+</body>
+</html>

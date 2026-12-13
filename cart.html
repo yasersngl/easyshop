@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cart | ShopEasy</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="cart">
+<header>
+  <nav>
+    <a class="logo" href="index.html">ShopEasy</a>
+    <a href="index.html">Home</a>
+    <a href="shop.html">Shop</a>
+    <a href="wishlist.html">Wishlist (<span id="wishCount">0</span>)</a>
+    <a href="cart.html">Cart (<span id="cartCount">0</span>)</a>
+    <a href="about.html">About Us</a>
+    <a id="loginLink" href="login.html">Login</a>
+    <span id="greeting"></span>
+    <button class="btn-light" onclick="toggleTheme()">🌓</button>
+  </nav>
+</header>
+<main class="container">
+  <h2>Shopping Cart</h2>
+  <table>
+    <thead><tr><th>Image</th><th>Name</th><th>Price</th><th>Quantity</th><th>Total</th><th></th></tr></thead>
+    <tbody id="cartBody"></tbody>
+  </table>
+  <p id="empty">Your cart is empty. <a href="shop.html" style="color:var(--primary)">Go shopping</a></p>
+  <p class="total" id="total">Total: $0.00</p>
+  <div style="text-align:right"><button onclick="checkout()">Checkout</button></div>
+</main>
+<footer>© 2026 ShopEasy · MIS326 Web Programming Final Project</footer>
+<div id="toast"></div>
+<script src="js/script.js"></script>
+</body>
+</html>

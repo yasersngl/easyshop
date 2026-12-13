@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Product Detail | ShopEasy</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="detail">
+<header>
+  <nav>
+    <a class="logo" href="index.html">ShopEasy</a>
+    <a href="index.html">Home</a>
+    <a href="shop.html">Shop</a>
+    <a href="wishlist.html">Wishlist (<span id="wishCount">0</span>)</a>
+    <a href="cart.html">Cart (<span id="cartCount">0</span>)</a>
+    <a href="about.html">About Us</a>
+    <a id="loginLink" href="login.html">Login</a>
+    <span id="greeting"></span>
+    <button class="btn-light" onclick="toggleTheme()">🌓</button>
+  </nav>
+</header>
+<main class="container">
+  <div class="detail" id="detail">Loading...</div>
+  <h2>Related Products</h2>
+  <div class="grid" id="related"></div>
+</main>
+<footer>© 2026 ShopEasy · MIS326 Web Programming Final Project</footer>
+<div id="toast"></div>
+<script src="js/script.js"></script>
+</body>
+</html>

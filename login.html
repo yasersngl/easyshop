@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login | ShopEasy</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="login">
+<header>
+  <nav>
+    <a class="logo" href="index.html">ShopEasy</a>
+    <a href="index.html">Home</a>
+    <a href="shop.html">Shop</a>
+    <a href="wishlist.html">Wishlist (<span id="wishCount">0</span>)</a>
+    <a href="cart.html">Cart (<span id="cartCount">0</span>)</a>
+    <a href="about.html">About Us</a>
+    <a id="loginLink" href="login.html">Login</a>
+    <span id="greeting"></span>
+    <button class="btn-light" onclick="toggleTheme()">🌓</button>
+  </nav>
+</header>
+<main class="container">
+  <div class="box" id="authArea">
+    <div class="tabs">
+      <button type="button" onclick="showTab('login')">Login</button>
+      <button type="button" class="btn-light" onclick="showTab('register')">Register</button>
+    </div>
+    <form id="loginForm">
+      <p class="msg" id="logMsg"></p>
+      <input id="logEmail" type="email" placeholder="Email">
+      <input id="logPass" type="password" placeholder="Password">
+      <button type="submit">Login</button>
+    </form>
+    <form id="registerForm" class="hidden">
+      <p class="msg" id="regMsg"></p>
+      <input id="regName" placeholder="Full name">
+      <input id="regEmail" type="email" placeholder="Email">
+      <input id="regPass" type="password" placeholder="Password (min 6 chars)">
+      <input id="regPass2" type="password" placeholder="Repeat password">
+      <button type="submit">Register</button>
+    </form>
+    <hr style="margin:15px 0;border-color:var(--border)">
+    <button type="button" class="google" id="googleBtn">Login with Google</button>
+  </div>
+  <div class="box hidden" id="account">
+    <h2 style="margin-top:0">My Account</h2>
+    <p><b>Name:</b> <span id="accName"></span></p>
+    <p><b>Email:</b> <span id="accEmail"></span></p>
+    <br><button onclick="logout()">Logout</button>
+  </div>
+</main>
+<footer>© 2026 ShopEasy · MIS326 Web Programming Final Project</footer>
+<div id="toast"></div>
+<script src="js/script.js"></script>
+<script type="module" src="js/auth.js"></script>
+</body>
+</html>
