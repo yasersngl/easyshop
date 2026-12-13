@@ -1,0 +1,73 @@
+/* Renkler: açık ve koyu mod için değişkenler */
+:root{--bg:#f6f7fb;--card:#fff;--text:#1f2937;--primary:#4f46e5;--muted:#6b7280;--border:#e5e7eb}
+body.dark{--bg:#111827;--card:#1f2937;--text:#f3f4f6;--muted:#9ca3af;--border:#374151}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.5}
+a{color:inherit;text-decoration:none}
+.container{max-width:1100px;margin:auto;padding:20px}
+
+/* Navbar */
+header{background:var(--card);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:10}
+nav{max-width:1100px;margin:auto;padding:12px 20px;display:flex;flex-wrap:wrap;align-items:center;gap:15px}
+nav .logo{font-weight:bold;font-size:22px;color:var(--primary);margin-right:auto}
+nav a:hover,nav a.active{color:var(--primary)}
+#greeting{font-size:14px;color:var(--muted)}
+button,.btn{background:var(--primary);color:#fff;border:0;padding:9px 16px;border-radius:6px;cursor:pointer;font-size:15px;display:inline-block}
+button:hover,.btn:hover{opacity:.85}
+.btn-light{background:transparent;color:var(--text);border:1px solid var(--border)}
+
+/* Banner */
+.hero{background:linear-gradient(135deg,#4f46e5,#9333ea);color:#fff;text-align:center;padding:80px 20px}
+.hero h1{font-size:40px;margin-bottom:10px}
+.hero p{margin-bottom:20px}
+.hero .btn{background:#fff;color:var(--primary);font-weight:bold}
+h2{margin:25px 0 15px}
+
+/* Ürün grid */
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:15px;text-align:center;position:relative}
+.card img{height:160px;max-width:100%;object-fit:contain}
+.card h3{font-size:15px;margin:10px 0;height:42px;overflow:hidden}
+.price{font-weight:bold;color:var(--primary);margin:6px 0}
+.stars{color:#f59e0b}
+.heart{position:absolute;top:8px;right:8px;background:none;color:#ef4444;font-size:22px;padding:0 6px}
+
+/* Filtre alanı */
+.filters{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:20px;align-items:center}
+input,select,textarea{padding:9px;border:1px solid var(--border);border-radius:6px;background:var(--card);color:var(--text);font-size:15px;width:100%}
+.filters input,.filters select{width:auto}
+
+/* Ürün detay */
+.detail{display:flex;gap:30px;background:var(--card);padding:25px;border-radius:10px;border:1px solid var(--border)}
+.detail img{width:400px;max-width:100%;object-fit:contain}
+
+/* Sepet */
+table{width:100%;border-collapse:collapse;background:var(--card)}
+th,td{padding:12px;border-bottom:1px solid var(--border);text-align:left}
+td img{height:50px}
+.qty button{padding:3px 10px}
+.total{text-align:right;font-size:22px;margin:20px 0}
+
+/* Formlar */
+.box{max-width:420px;margin:30px auto;background:var(--card);padding:25px;border-radius:10px;border:1px solid var(--border)}
+.box input{margin-bottom:12px}
+.box button{width:100%;margin-top:5px}
+.google{background:#db4437}
+.msg{margin-bottom:10px;font-size:14px;color:#ef4444}
+.msg.ok{color:#16a34a}
+.tabs{display:flex;gap:10px;margin-bottom:15px}
+.tabs button{flex:1}
+.hidden{display:none}
+
+footer{text-align:center;padding:25px;color:var(--muted);border-top:1px solid var(--border);margin-top:40px}
+#toast{position:fixed;bottom:20px;right:20px;background:#16a34a;color:#fff;padding:10px 18px;border-radius:6px;display:none}
+
+/* Responsive: tablet ve mobil */
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){
+  .grid{grid-template-columns:1fr}
+  .detail{flex-direction:column;align-items:center}
+  .hero h1{font-size:28px}
+  nav .logo{width:100%}
+  th:nth-child(1),td:nth-child(1){display:none}
+}
