@@ -1,4 +1,4 @@
-// Firebase ayarları (web için herkese açık değerlerdir, gizli değil)
+
 export const firebaseConfig = {
   apiKey: "AIzaSyBlYoRdgg0Kj2nbmYEA7kLCJYNMjQU0Sp0",
   authDomain: "shopeasy-3d906.firebaseapp.com",
