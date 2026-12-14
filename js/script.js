@@ -9,18 +9,47 @@ function load(key, def) {
 }
 function save(key, val) { localStorage.setItem(key, JSON.stringify(val)); }
 
-
 async function getProducts() {
-  if (allProducts.length) return allProducts;  
+  if (allProducts.length) return allProducts;
   try {
     const res = await fetch(API);
-    allProducts = await res.json();
-    save("products", allProducts);         
+    let data = await res.json();
+
+    const imageMap = {
+      1: "images/foldsack.png",
+      2: "images/menscasualslim.png",
+      3: "images/mencottonjacket.png",
+      4: "images/mencasualslimfit.png",
+      5: "images/johnhardy.png",
+      6: "images/solidgold.png",
+      7: "images/whitegold.png",
+      8: "images/piercedowl.png",
+      9: "images/wd2tb.png",
+      10: "images/sandisk.png",
+      11: "images/siliconPower.png",
+      12: "images/playstaion.png",
+      13: "images/acer.png",
+      14: "images/samsung.png",
+      15: "images/biylaclesen.png",
+      16: "images/lockandlove.png",
+      17: "images/rainjacket.png",
+      18: "images/womansolidshort.png",
+      19: "images/opnawomen.png",
+      20: "images/danvouywomen.png"
+    };
+
+    allProducts = data.map(product => ({
+      ...product,
+      image: imageMap[product.id] || product.image
+    }));
+
+    save("products", allProducts);
   } catch (e) {
     allProducts = load("products", []);
   }
   return allProducts;
 }
+
 
 
 function addById(id) {
