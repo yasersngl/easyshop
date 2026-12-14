@@ -1,28 +1,28 @@
-// ====== Genel ayarlar ======
-// Harici API: FakeStore API (ürünler, resimler, kategoriler, puanlar) - anahtar gerektirmez
+
+
 const API = "https://fakestoreapi.com/products";
 let allProducts = [];
 
-// localStorage okuma/yazma yardımcıları
+
 function load(key, def) {
   try { return JSON.parse(localStorage.getItem(key)) || def; } catch (e) { return def; }
 }
 function save(key, val) { localStorage.setItem(key, JSON.stringify(val)); }
 
-// ====== API'den ürünleri çek (sayfa yenilemeden dinamik yükleme) ======
+
 async function getProducts() {
-  if (allProducts.length) return allProducts;   // zaten yüklendiyse tekrar çekme
+  if (allProducts.length) return allProducts;  
   try {
     const res = await fetch(API);
     allProducts = await res.json();
-    save("products", allProducts);          // internet gidince yedek olsun
+    save("products", allProducts);         
   } catch (e) {
     allProducts = load("products", []);
   }
   return allProducts;
 }
 
-// ====== Sepet ======
+
 function addById(id) {
   const p = allProducts.find(x => x.id == id);
   const cart = load("cart", []);
@@ -44,7 +44,7 @@ function toast(text) {
   setTimeout(() => t.style.display = "none", 1500);
 }
 
-// ====== Favoriler (wishlist) ======
+
 function toggleWish(id, btn) {
   let w = load("wishlist", []);
   if (w.includes(id)) w = w.filter(x => x != id); else w.push(id);
@@ -53,14 +53,14 @@ function toggleWish(id, btn) {
   if (btn.dataset.long) btn.textContent = liked ? "♥ In Wishlist" : "♡ Add to Wishlist";
   else btn.textContent = liked ? "♥" : "♡";
   updateWishCount();
-  if (document.body.dataset.page === "wishlist") initWishlist();   // listeden anında kaldır
+  if (document.body.dataset.page === "wishlist") initWishlist();   
 }
 function updateWishCount() {
   const el = document.getElementById("wishCount");
   if (el) el.textContent = load("wishlist", []).length;
 }
 
-// ====== Ürün kartı HTML'i ======
+
 function stars(rate) {
   const n = Math.round(rate);
   return "★".repeat(n) + "☆".repeat(5 - n);
@@ -83,7 +83,7 @@ function showProducts(list, targetId) {
   box.innerHTML = list.length ? list.map(cardHTML).join("") : "<p>No products found.</p>";
 }
 
-// ====== Kullanıcı / giriş durumu ======
+
 function getUser() { return load("currentUser", null); }
 function showGreeting() {
   const user = getUser();
@@ -100,7 +100,7 @@ async function logout() {
   location.href = "index.html";
 }
 
-// ====== Koyu / açık mod ======
+
 function setTheme() {
   if (localStorage.getItem("theme") === "dark") document.body.classList.add("dark");
 }
@@ -109,15 +109,15 @@ function toggleTheme() {
   localStorage.setItem("theme", document.body.classList.contains("dark") ? "dark" : "light");
 }
 
-// ====== Sayfalar ======
-// Ana sayfa: en yüksek puanlı 4 ürün
+
+
 async function initHome() {
   const list = await getProducts();
   const top = [...list].sort((a, b) => b.rating.rate - a.rating.rate).slice(0, 4);
   showProducts(top, "featured");
 }
 
-// Mağaza: arama + kategori + fiyat filtresi
+
 async function initShop() {
   const list = await getProducts();
   const cats = [...new Set(list.map(p => p.category))];
@@ -140,7 +140,7 @@ async function initShop() {
   filter();
 }
 
-// Wishlist: beğenilen ürünleri göster (karta tıklayınca detay sayfası açılır)
+
 async function initWishlist() {
   const list = await getProducts();
   const ids = load("wishlist", []);
@@ -149,7 +149,7 @@ async function initWishlist() {
   showProducts(liked, "wishlistGrid");
 }
 
-// Ürün detay: URL'deki ?id= değerine göre
+
 async function initDetail() {
   const list = await getProducts();
   const id = new URLSearchParams(location.search).get("id");
@@ -169,7 +169,7 @@ async function initDetail() {
   showProducts(related, "related");
 }
 
-// Sepet: adet değiştir, sil, toplam hesapla
+
 function initCart() {
   const cart = load("cart", []);
   const body = document.getElementById("cartBody");
@@ -206,7 +206,7 @@ function checkout() {
   alert("Thank you! Your order has been placed (demo).");
 }
 
-// Giriş / kayıt sayfası
+
 function validEmail(e) { return /^\S+@\S+\.\S+$/.test(e); }
 function setMsg(id, text, ok) {
   const el = document.getElementById(id);
@@ -218,14 +218,14 @@ function showTab(name) {
 }
 function initLogin() {
   const user = getUser();
-  if (user) {                                   // giriş yapılmışsa hesap bilgisi göster
+  if (user) {                                  
     document.getElementById("authArea").classList.add("hidden");
     document.getElementById("account").classList.remove("hidden");
     document.getElementById("accName").textContent = user.name;
     document.getElementById("accEmail").textContent = user.email;
     return;
   }
-  // Kayıt
+
   document.getElementById("registerForm").addEventListener("submit", e => {
     e.preventDefault();
     const name = regName.value.trim(), email = regEmail.value.trim();
@@ -241,7 +241,7 @@ function initLogin() {
     showTab("login");
     setMsg("logMsg", "Registered! You can log in now.", true);
   });
-  // Giriş
+ 
   document.getElementById("loginForm").addEventListener("submit", e => {
     e.preventDefault();
     const email = logEmail.value.trim(), pass = logPass.value;
@@ -253,7 +253,7 @@ function initLogin() {
   });
 }
 
-// Contact formu (About sayfası)
+
 function initContact() {
   document.getElementById("contactForm").addEventListener("submit", e => {
     e.preventDefault();
@@ -265,7 +265,7 @@ function initContact() {
   });
 }
 
-// ====== Sayfa açılınca çalışır ======
+
 document.addEventListener("DOMContentLoaded", () => {
   setTheme(); updateCartCount(); updateWishCount(); showGreeting();
   const page = document.body.dataset.page;
