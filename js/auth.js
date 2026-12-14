@@ -5,7 +5,7 @@ import { getAuth, GoogleAuthProvider, signInWithPopup, signOut }
 import { firebaseConfig } from "./firebase-config.js";
 
 const btn = document.getElementById("googleBtn");
-// Ayarlar doldurulmamışsa anlaşılır bir uyarı göster
+
 const configured = firebaseConfig.apiKey.startsWith("AIza");
 let auth = null;
 if (configured) auth = getAuth(initializeApp(firebaseConfig));
